@@ -1,7 +1,8 @@
 ---
-const projects: Array<{ name: string; kind: string; fit: string; img: string; w: number; h: number; alt: string; text: string; tags: string; href?: string; label?: string; badge?: string; gallery?: Shot[] }> = [
+type Group = 'sites' | 'sistemas';
+const all: Array<{ group: Group; name: string; kind: string; fit: string; img: string; w: number; h: number; alt: string; text: string; tags: string; href?: string; label?: string; badge?: string; gallery?: Shot[] }> = [
   {
-    name: 'Arttevo', kind: 'SAAS B2B', fit: 'full',
+    group: 'sistemas', name: 'Arttevo', kind: 'SAAS B2B', fit: 'full',
     img: '/img/projetos/arttevo-site.webp', w: 1440, h: 900,
     alt: 'Site do Arttevo no computador: Sua gráfica em um só fluxo, com o quadro de orçamentos logo abaixo',
     gallery: [
@@ -16,7 +17,25 @@ const projects: Array<{ name: string; kind: string; fit: string; img: string; w:
     href: 'https://www.arttevo.com', label: 'Visitar arttevo.com',
   },
   {
-    name: 'Navaré', kind: 'LANDING PAGE', fit: 'full',
+    group: 'sites', name: 'Hudson Nascimento', kind: 'SITE DE FOTÓGRAFO', fit: 'full',
+    img: '/img/projetos/hudson-capa.webp', w: 1600, h: 1200,
+    alt: 'Hero do site de Hudson Nascimento: título O fotógrafo ideal para o momento perfeito sobre a foto em preto e branco de noivos na praia',
+    gallery: [
+      { src: '/img/projetos/hudson-site.webp', w: 2400, h: 1500, alt: 'Hero do site no computador, com a foto dos noivos na praia em preto e branco e o título em destaque' },
+      { src: '/img/projetos/hudson-loader.webp', w: 2400, h: 1500, alt: 'Tela de carregamento com O momento perfeito e o contador subindo até 100' },
+      { src: '/img/projetos/hudson-galeria.webp', w: 2400, h: 1500, alt: 'Galeria horizontal que corre com a rolagem, com o cursor Ver sobre a foto das alianças' },
+      { src: '/img/projetos/hudson-servicos.webp', w: 2400, h: 1500, alt: 'Lista de serviços em que a foto de cada um segue o mouse' },
+      { src: '/img/projetos/hudson-comparativo.webp', w: 2400, h: 1500, alt: 'Comparativo entre fotografia comum, com os itens riscados, e o trabalho do Hudson' },
+      { src: '/img/projetos/hudson-stack.webp', w: 2400, h: 1500, alt: 'Fotos que entram voando na tela e se empilham sob a frase Momentos passam, as fotografias ficam' },
+      { src: '/img/projetos/hudson-contato.webp', w: 2400, h: 1500, alt: 'Seção de contato com WhatsApp, Instagram e Facebook' },
+      { src: '/img/projetos/hudson-celular.webp', w: 780, h: 1688, alt: 'Site do Hudson no celular, com o título sobre a foto e os botões logo abaixo' },
+    ],
+    text: 'Site de fotógrafo de casamentos: fotos em preto e branco que ganham cor no hover, galeria horizontal que corre com a rolagem, imagem que segue o mouse nos serviços e fotos que se empilham no fim.',
+    tags: 'SITE · GSAP · SCROLL',
+    href: '/projetos/hudson-nascimento/', label: 'Abrir o site do Hudson Nascimento',
+  },
+  {
+    group: 'sites', name: 'Navaré', kind: 'LANDING PAGE', fit: 'full',
     img: '/img/projetos/navare-capa.webp', w: 1600, h: 1200,
     alt: 'Hero do Navaré Resort & Spa: título Seu paraíso particular sobre papel pincelado, foto aérea da praia e barra de reserva',
     gallery: [
@@ -33,7 +52,7 @@ const projects: Array<{ name: string; kind: string; fit: string; img: string; w:
     href: '/projetos/navare/', label: 'Abrir o site do Navaré',
   },
   {
-    name: 'Jottape', kind: 'PWA COM IA', fit: 'phone',
+    group: 'sistemas', name: 'Jottape', kind: 'PWA COM IA', fit: 'phone',
     img: '/img/jottape.webp', w: 780, h: 1688,
     alt: 'Tela Hoje do Jottape com briefing de IA, saldo e próximos compromissos',
     gallery: [
@@ -49,21 +68,21 @@ const projects: Array<{ name: string; kind: string; fit: string; img: string; w:
     href: 'https://jottape-web-production.up.railway.app', label: 'Abrir o Jottape',
   },
   {
-    name: 'Roda Junto', kind: 'APP MOBILE', fit: 'free',
+    group: 'sistemas', name: 'Roda Junto', kind: 'APP MOBILE', fit: 'free',
     img: '/img/roda-junto.webp', w: 944, h: 1706,
     alt: 'Tela Passaporte do Roda Junto, com perfil verificado, 9.340 km validados e emblemas conquistados',
     text: 'Comunidade de motociclistas com viagens e quilômetros validados, perfil verificado e emblemas por conquista, como um passaporte de estrada.',
     tags: '1.000 KM · 5 SERRAS · BOA ANFITRIÃ',
   },
   {
-    name: 'GoWorkout', kind: 'APP MOBILE', fit: 'full',
+    group: 'sistemas', name: 'GoWorkout', kind: 'APP MOBILE', fit: 'full',
     img: '/img/goworkout.webp', w: 2400, h: 1800,
     alt: 'Três telas do GoWorkout: treinos disponíveis, atividades do dia e corrida coletiva com percurso no mapa',
     text: 'App de academia com treinos guiados, aulas com horário e vagas, e corridas coletivas com o percurso no mapa.',
     tags: 'FITNESS · AGENDA · MAPAS',
   },
   {
-    name: 'Sektor', kind: 'AGENTES DE IA', fit: 'full', badge: 'USO PESSOAL',
+    group: 'sistemas', name: 'Sektor', kind: 'AGENTES DE IA', fit: 'full', badge: 'USO PESSOAL',
     img: '/img/projetos/sektor-inicio.webp', w: 1441, h: 900,
     alt: 'Tela inicial do Sektor: saudação, captura rápida de notas e painéis de hábitos, tarefas, agenda e contas',
     text: 'Meu sistema pessoal de rotina: tarefas, hábitos, agenda, saúde e finanças num painel só, com agentes de IA que organizam o dia e registram o que eu peço.',
@@ -75,7 +94,7 @@ const projects: Array<{ name: string; kind: string; fit: string; img: string; w:
     ],
   },
   {
-    name: 'Morro Verde', kind: 'SISTEMA DE PEDIDOS', fit: 'phone', badge: '',
+    group: 'sistemas', name: 'Morro Verde', kind: 'SISTEMA DE PEDIDOS', fit: 'phone', badge: '',
     img: '/img/projetos/morro-verde-loja.webp', w: 972, h: 1786,
     alt: 'Catálogo do Morro Verde no celular, com produtos da semana e prazo para pedir',
     text: 'Pedidos semanais de hortifrúti para restaurantes e mercados: o cliente monta o pedido no celular dentro do prazo, e a distribuidora controla preços, pedidos e a lista de compra num painel.',
@@ -88,6 +107,12 @@ const projects: Array<{ name: string; kind: string; fit: string; img: string; w:
   },
 ];
 type Shot = { src: string; w: number; h: number; alt: string };
+// sites primeiro, depois sistemas; o índice é global para os ids não se repetirem entre os grupos
+const groups: Array<{ id: Group; label: string; tag: string }> = [
+  { id: 'sites', label: 'Websites', tag: 'SITES E LANDING PAGES' },
+  { id: 'sistemas', label: 'Sistemas', tag: 'APPS, SAAS E PAINÉIS' },
+];
+const projects = groups.flatMap(g => all.filter(p => p.group === g.id)).map((p, i) => ({ ...p, i }));
 ---
 <section class="sec pad-wide" id="projetos" data-act="04" data-name="Projetos" data-accent="#3ddcf5">
   <div class="rail plus-col l" aria-hidden="true">{Array.from({ length: 10 }, () => <span>+</span>)}</div>
@@ -98,11 +123,19 @@ type Shot = { src: string; w: number; h: number; alt: string };
       <h2 class="d up" data-scramble>Produtos que eu criei e desenvolvi</h2>
       <span class="sec-tag" data-scramble>PROJETOS · DA IDEIA AO AR</span>
     </div>
+    {groups.map(g => { const list = projects.filter(p => p.group === g.id); return (
+    <div class="work-group" aria-labelledby={`grupo-${g.id}`}>
+      <div class="work-group-head">
+        <h3 class="work-group-title" id={`grupo-${g.id}`}>{g.label}</h3>
+        <span class="work-group-n">{String(list.length).padStart(2, '0')}</span>
+        <span class="work-group-line" aria-hidden="true"></span>
+        <span class="work-group-tag">{g.tag}</span>
+      </div>
     <div class="work-grid">
-      {projects.map((p, i) => (
-        <article class={`work${p.gallery ? ' has-gallery' : ''}`} data-rv="work" style={`--d:${i}; view-transition-name: proj-${i + 1}`} id={`proj-${i + 1}`}>
+      {list.map((p, n) => { const i = p.i; return (
+        <article class={`work${p.gallery ? ' has-gallery' : ''}`} data-rv="work" style={`--d:${n}; view-transition-name: proj-${i + 1}`} id={`proj-${i + 1}`}>
           <div class={`shot fit-${p.fit}`}>
-            <span class="scn" data-scramble>//SCN_0{i + 1}</span>
+            <span class="scn" data-scramble>//SCN_{String(i + 1).padStart(2, '0')}</span>
             <span class="pic"><img src={p.img} width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" /></span>
             {p.gallery && (
               <button class="expand" type="button" aria-expanded="false" aria-controls={`gal-${i + 1}`} aria-label={`Ver ${p.gallery.length} imagens de ${p.name}`}>
@@ -113,7 +146,7 @@ type Shot = { src: string; w: number; h: number; alt: string };
           {p.gallery && (
             <div class="gallery" id={`gal-${i + 1}`} role="region" aria-label={`Imagens de ${p.name}`} hidden>
               <div class="gal-bar">
-                <span class="scn-static">//SCN_0{i + 1} · {p.name.toUpperCase()}</span>
+                <span class="scn-static">//SCN_{String(i + 1).padStart(2, '0')} · {p.name.toUpperCase()}</span>
                 <span class="gal-count" aria-live="polite"><b>01</b>/{String(p.gallery.length).padStart(2, '0')}</span>
                 <button class="gal-close" type="button" aria-label="Fechar imagens"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"></path></svg></button>
               </div>
@@ -132,7 +165,7 @@ type Shot = { src: string; w: number; h: number; alt: string };
           <div class="work-body">
             <div class="work-head">
               <div class="work-title">
-                <h3 class="d up">{p.name}</h3>
+                <h4 class="d up">{p.name}</h4>
                 <span class="kind">{p.kind}</span>
               </div>
               {p.href ? (
@@ -145,7 +178,9 @@ type Shot = { src: string; w: number; h: number; alt: string };
             <p class="tagline">{p.tags}</p>
           </div>
         </article>
-      ))}
+      ); })}
     </div>
+    </div>
+    ); })}
   </div>
 </section>
